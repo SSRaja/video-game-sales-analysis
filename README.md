@@ -36,7 +36,7 @@ Comparing the same titles on two platforms removes the effect of each platform h
 
 ## What was added after the course project
 
-The paired comparison of Xbox One and PC ratings on shared titles. Everything else is the project as submitted, with the leftover template comments removed.
+The paired comparison of Xbox One and PC ratings on shared titles. Everything else is the project as submitted, with the leftover template comments removed. The charts use one common style, set in a cell after the imports. The numbers they show are unchanged.
 
 ## Limits
 
