@@ -1,44 +1,68 @@
-# Video game sales: what makes a game sell
+# Video game sales: where to aim a 2017 campaign
 
-An analysis of video game sales for Ice, an online game store, to find which platforms, genres and regions to focus on in the 2017 advertising campaign.
+An analysis of video game sales up to 2016 for an online game store planning its 2017 advertising: which platforms, genres and regions sold, and how review scores relate to sales.
 
-## The question
+It is the Sprint 5 project (Integrated Project 1) of TripleTen's Data Scientist program. The brief and the data come from the course, and the store, Ice, is the course's scenario.
 
-Which patterns decide whether a game succeeds, so the store can pick potential best sellers and plan its campaigns? The project looks at platforms, genres, review scores, regional markets and ESRB ratings, and tests two hypotheses about user ratings.
+**Notebook:** [video-game-sales-analysis.ipynb](video-game-sales-analysis.ipynb)
 
-## Data
+## Results
 
-The data comes from the TripleTen Data Scientist course and isn't included in this repository. The notebook reads it from `/datasets/games.csv`, the path used on the course platform: one row per game and platform, with release year, genre, sales in North America, Europe, Japan and other regions, critic and user scores, and ESRB rating.
+- **Platforms:** PS4 (40% of the sales of games released in 2014 to 2016) and Xbox One (19%) lead. On titles released on both, the PS4 version outsold the Xbox One version 93.2% of the time. 3DS is third (12%) and leads in Japan.
+- **Genres:** Action sells the most in total, but shooters sell the most per game (median `$0.52M`), followed by sports games. Totals and medians give different rankings because a few hits carry the totals.
+- **Reviews:** on PS4, critic scores have a moderate link with sales (correlation 0.40) and user scores none (-0.04). This is an association: big-budget games tend to get both better reviews and more marketing.
+- **Regions:** North America and Europe look alike. Japan differs: 3DS leads, role-playing and action games make up two thirds of sales, and most sales come from games without an ESRB rating.
+
+![Sales by release year for the six biggest platforms, showing each platform rising and fading over about ten years](charts/02-sales-by-release-year-six-biggest-platforms.png)
+
+Platforms last about ten years and a new generation arrives every five to seven, which is why the analysis uses 2014 to 2016 for a 2017 forecast.
+
+![Median sales of the same titles on PS4 and on each other platform](charts/09-median-sales-of-the-same-titles-ps4-vs-other-platforms.png)
+
+Comparing the same titles on two platforms removes the effect of each platform having a different catalog.
+
+**Two hypothesis tests on user ratings (2014 to 2016, alpha 0.05)**
+
+- Xbox One vs PC: no evidence of a difference across all games (6.59 against 6.30, p = 0.116). But on the 73 titles rated on both platforms, the Xbox One version scores 0.57 points higher (paired test, p = 9.85e-06). The answer depends on whether all games or the same games are compared.
+- Action vs Sports: different (6.76 against 5.23, p = 1.18e-14).
+- Both decisions change when all years are used instead of 2014 to 2016, because the older data describes a different market. Action still scores higher than Sports over all years, but the gap almost disappears.
 
 ## Approach
 
-- Cleaned the data: lowercase column names, `tbd` user scores treated as missing, missing years, scores and ratings left missing (filling them would be guesswork), two nameless rows and one duplicate dropped, and a total sales column added.
-- Looked at releases per year and platform lifecycles to pick the period for a 2017 forecast: 2014 to 2016.
-- Compared platforms, genres and regions on totals and on sales per game, with the PS4 and Xbox One versions of the same titles compared head to head.
-- Measured how critic and user scores relate to sales.
-- Tested two hypotheses with the t-test for two independent samples, using Levene's test to decide whether the variances can be treated as equal (alpha 0.05), and checked how the results change with the period.
+- Cleaned the data: lowercase column names, `tbd` user scores treated as missing, missing years, scores and ratings left missing because filling them would be guesswork.
+- Chose the period from platform lifecycles before running any test.
+- Compared platforms, genres and regions on totals and on sales per game.
+- Tested the two hypotheses with a t-test for independent samples (Levene's test first), then checked how the results change with the period.
 
-## Key results
+## What was added after the course project
 
-- **Platforms:** PS4 (40% of 2014 to 2016 sales) and Xbox One (19%) lead. On the same titles, the PS4 version sold more than the Xbox One version 93.2% of the time. 3DS is third (12%) and leads in Japan.
-- **Reviews:** on PS4, critic scores are moderately linked to sales (correlation 0.40), while user scores show no link (-0.04).
-- **Genres:** Action sells the most in total, but shooters sell the most per game (median `$0.52M`), followed by sports games.
-- **Regions:** North America and Europe look alike (PS4 and Xbox One; shooters, action and sports). Japan differs: 3DS leads, role-playing and action games make up two thirds of sales, and most sales come from games without an ESRB rating.
-- **Hypotheses (2014 to 2016):** no evidence that Xbox One and PC user ratings differ (p = 0.116); Action and Sports user ratings do differ (p = 1.18e-14), with Sports about 1.5 points lower. Both results reverse when all years are used, because the older data describes a different market.
-- The notebook ends with recommendations for the 2017 campaign and the limits of the data.
+The paired comparison of Xbox One and PC ratings on shared titles. Everything else is the project as submitted, with the leftover template comments removed. The charts use one common style, set in a cell after the imports. The numbers they show are unchanged.
 
-## Charts
+## Limits
 
-The `charts/` folder holds the notebook's sixteen charts, including games released per year, sales by platform and release year, sales per game, critic and user scores against sales, sales by genre, regional shares, and the user score distributions used in the hypothesis tests.
+- **Release year, not sales year.** Sales are each game's total up to the end of the data, grouped by the year the game came out. They are not sales during that calendar year, and older releases have had longer to sell.
+- 2016 is incomplete, so it is used for shares and not for judging growth.
+- Repeated titles: the same game appears on several platforms, so observations within a genre or platform aren't fully independent.
+- Only 237 of the 376 PS4 games have a critic score, and games without an ESRB rating make up 61.1% of Japanese sales.
+- Sales are in USD million, as the course's description of the data gives them.
+
+## Data
+
+`games.csv`, one row per game and platform: `Name`, `Platform`, `Year_of_Release`, `Genre`, `NA_sales`, `EU_sales`, `JP_sales`, `Other_sales`, `Critic_Score`, `User_Score`, `Rating`. The file comes from the TripleTen course and isn't included in this repository.
+
+## Run it
+
+The notebook looks for the data in `/datasets` (the course platform), then in a `data/` folder next to the notebook. Setting the `DATA_DIR` environment variable overrides both.
+
+```
+python3.9 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt jupyter
+jupyter notebook video-game-sales-analysis.ipynb
+```
+
+`requirements.txt` pins the versions the notebook was last run with, on Python 3.9.
 
 ## Tools
 
-Python, pandas, NumPy, Matplotlib, SciPy, Jupyter Notebook
-
-## Files
-
-```
-README.md
-video-game-sales-analysis.ipynb   the analysis notebook, with its outputs
-charts/                           the charts from the notebook as PNG files
-```
+Python, pandas, NumPy, Matplotlib, SciPy, Jupyter
